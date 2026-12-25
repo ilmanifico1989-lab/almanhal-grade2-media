@@ -1,0 +1,133 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Download grade2 videos from Google Drive originals
+        run: |
+          mkdir -p site/arabic site/english site/math
+          touch site/.nojekyll
+          echo '<!doctype html><meta charset="utf-8"><title>وسائط الصف الثاني</title>وسائط فيديو الصف الثاني لتطبيق المنهج' > site/index.html
+          dl() { curl -fL "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t" -o "$2"; }
+          dl 1y5JJVsbVIXJVp7QGsw8uehBQqM_be3tI site/arabic/01.mp4
+          dl 1625ju2QhBCy8jJd1yWgjSJ23q3FtAYhT site/arabic/02.mp4
+          dl 1PcRQg3YQORoJ_lpjaVw6Lwmkg3bv60mU site/arabic/03.mp4
+          dl 1ZWD5Md3e_WAvhVe6AhUkSaa03BUe3GjN site/arabic/04.mp4
+          dl 1rELQNeX5tYF6FL7TV-bcVV43CrG-KeoZ site/arabic/05.mp4
+          dl 1cHipfqNsdOH4JPWUcgQ9TLUEGCv1j5IW site/arabic/06.mp4
+          dl 19kPFvjV7MJoE1Hw9dUaK79Sn-TfyjcAD site/arabic/07.mp4
+          dl 1mRCZQlczVHoh_d-20Txh_FY-m58paNa5 site/arabic/08.mp4
+          dl 1Uw_4Nvm61ibJSArvYg5tl02vkGLMavkQ site/arabic/09.mp4
+          dl 1Yzwk79SINhfV4d61fAxTiVQFW8KLQ5Pe site/arabic/10.mp4
+          dl 1GznGC6y836tYwZevHHEErHHyxcB4kzEf site/arabic/11.mp4
+          dl 18Drr-YTry6Vo1bf3hvENYp9QsCvQQO3b site/arabic/12.mp4
+          dl 1BbbzOuFerMAKofMm501KkttqloMprqh3 site/arabic/13.mp4
+          dl 1LuDeETfssVqG7nGWKBupyETg9N05G_Ay site/arabic/14.mp4
+          dl 1SnzZq2mqx22QHYi6u8OGjZmVB1ZLYzXK site/arabic/15.mp4
+          dl 12q4Nt0F5-ctBU3J3JgrCxbdca2ZqVbu7 site/arabic/16.mp4
+          dl 1E5SvM8kd2C4yI95ZKfBk2Y_HCWoP6lwA site/english/01.mp4
+          dl 17okJFxXy_o0sVp5eSUFtLwTq5MuKHPJA site/english/02.mp4
+          dl 1RkNwGmm8bpT9xvHzJB7KuF_o0NPyqvpl site/english/03.mp4
+          dl 1fNpWBs-CXf1ezcdhUxmqbzahxQA5z0cs site/english/04.mp4
+          dl 129PepDXgdnJZIw_wZJ3KXzR_wc8cfTPC site/english/05.mp4
+          dl 1zKMtoHuVPKlT3xffd-kLfL3rSBFz-zJK site/english/06.mp4
+          dl 1vS6ReoR_N9LLdRyfCMJha4G2upX9f3Dv site/english/07.mp4
+          dl 1b32XMSGr5aLNczHLrYLlv5_KtK_JmQ-O site/english/08.mp4
+          dl 1xoEfclTdjp9SdDosyIsA_eiL41s_IK3v site/english/09.mp4
+          dl 1c72dvvlkti55r5HyLDV5u84nSJCPFw1W site/english/10.mp4
+          dl 1lOAQydymSn2kFPpeKJ2vq8WDmrDlt2DD site/english/11.mp4
+          dl 13uK6-Ascq8w1DDz1q60Kf-jRw6bwz7fb site/english/12.mp4
+          dl 1BTaIe_nwEL1zMM-mfWNXRUEuSQ6gTDGx site/english/13.mp4
+          dl 16qMsBeG8XRIDN2Tk_9o3nJzabkfOCwzi site/english/14.mp4
+          dl 1sO2qPpHL3l-4ueDAHDMQDNbE8Wbgm_xc site/english/15.mp4
+          dl 1f-luV2RrBRPWPOrVoFhakChK66JZ85fc site/english/16.mp4
+          dl 18zXIA0r3tYAvn54ukuVTWYcjpDYSlbm2 site/english/17.mp4
+          dl 189q_ZT2hne21jlo33K8umMTR9hEjkojK site/english/18.mp4
+          dl 1jMG8IA0xBbI0fJkq-nYL_LxIX2FFgaZ- site/english/19.mp4
+          dl 119tTgzc4FSQoGzG7yYWcPahUyflIAm6s site/english/20.mp4
+          dl 1rqj0NXnOKsNLkmR_qLdUynlNPRXPO07r site/english/21.mp4
+          dl 1Ks4MG8TAip1Dt6saVlmbfiMr8YE9xOqQ site/english/22.mp4
+          dl 1pvywe7_AYtenSCWeEDH8O5QIEhBEgrEC site/english/23.mp4
+          dl 1bLkl8piiaEzuyXEqpA9y_PbgukOca66H site/english/24.mp4
+          dl 1JK2dYEFoPXmcLhEMN0owIB1rsg1yinGw site/english/25.mp4
+          dl 1fJbSFWBqz4avPo_r3_kNmPcoo9H4luoC site/english/26.mp4
+          dl 1VlUs399yQquYll14hXzaPxL8Ecn0EGqu site/english/27.mp4
+          dl 1W-EXsUmTG9_JCl-t7JO_g4chBdrKM0c- site/english/28.mp4
+          dl 1KRaL4c7tN2xbIee9jX0NKGds8mDnnMvU site/english/29.mp4
+          dl 1pmrOfAW3qkGbNlPYDScOglWPCdET5Pdv site/english/30.mp4
+          dl 12S4RibVSAkC27qJ_ZaYkOwYXMNt1cBtm site/english/31.mp4
+          dl 1siuoKsZ5MGgba9Msi79vec2Ef7immFQv site/english/32.mp4
+          dl 1xUJPfgrC-RtfLEICLg2bARGpvO9BqGFH site/english/33.mp4
+          dl 14t89dbGsXK251VkpbvbhjeOZS9IOVJeb site/english/34.mp4
+          dl 1REO6Jf99S5SAC6_Cebvu4Kv3X-Xm8HMR site/english/35.mp4
+          dl 1mYCCjb32TXn9C0pGCtKVHauObNSZGD52 site/english/36.mp4
+          dl 1uCNrW21Z1pah3DWVbXg06syyyLgG3MFK site/english/37.mp4
+          dl 1MhpSnoWoz0317t1MfLoffrAuXlJ48jk_ site/english/38.mp4
+          dl 1aCFmuXYDaejkl2-_EH7e-Hw0Oe_jW94T site/english/39.mp4
+          dl 1MR_NDuu8qQEr4AUlHPgQ4rKI2Z8wRbAR site/english/40.mp4
+          dl 1_BnD6bS7MGMpSY-p1y1IO9cDx1FWqRPa site/english/41.mp4
+          dl 1GU0wvH-vHqmrQs_02Sne6c3F22cl2nbu site/english/42.mp4
+          dl 11vpCNHFsVAAGfR0UvkMbYvVR_8K7B9J3 site/english/43.mp4
+          dl 1c_rVx_LyC8oloOVKHpFzwDESm_j3Db80 site/english/44.mp4
+          dl 1RcTkBIMOTonFeBu8XedKd_GY0phHZyjy site/english/45.mp4
+          dl 1kWtz_S9hvry-I-WA2_PVnegPkqGW4MxQ site/english/46.mp4
+          dl 1kzUMxh3usy-iSQmuSea5Rl_oMntv5fYQ site/english/47.mp4
+          dl 1RrIgmbtZdEBTMfeL_6FdC0uend-s9OPm site/english/48.mp4
+          dl 1yMNPHQyiOG3DVK5NZgyJTVaG4xx5Q8kE site/math/01.mp4
+          dl 1gNaEnpWJXNSfJYjFByah7FCK-bTxQnYk site/math/02.mp4
+          dl 1NSjLL5dC6F7l1ZosRbxNcKrjeW7aG4GT site/math/03.mp4
+          dl 1732ZKjwHkw3sbDJbLsfX-8XbreZMqB7x site/math/04.mp4
+          dl 1vrFSPPqHGV9y97EsFlY-rOSZyqcAN1nF site/math/05.mp4
+          dl 1cVQbI0V-TPUS1Jvrct4r_1lDB_uomL21 site/math/06.mp4
+          dl 1js86BptLOz2tqw1e6wy7pnjkn54GgRYV site/math/07.mp4
+          dl 1C-bEORLvWqY1zao1cNlBEJRRQZQPrjgR site/math/08.mp4
+          dl 1EvtbBWQNnga39ET1BC_Iel_KzHno_GDY site/math/09.mp4
+          dl 1CnmOVmIaNylT0Yav2OPQXDQKd1dPzNis site/math/10.mp4
+          dl 15z89OBJtmqLhGq5EAukdwgIW7inJ7XYo site/math/11.mp4
+          dl 1FaXlq2siLIiKMibvdyhfptS4tEYaiH2j site/math/12.mp4
+          dl 10_Fu_K7P67WNF4mAOJJNAwskwpoyl4gq site/math/13.mp4
+          dl 11giiblxQ0HU_uqHJN21lfFUCDRnaFiUF site/math/14.mp4
+          dl 1IMOs8KR8JSDAFvDw7MnK-c7eK4kLTk46 site/math/15.mp4
+          dl 1npKOy7Q5ClbbygvcJk0GO1gU_30IDoRw site/math/16.mp4
+          dl 1MhZ0uhuPUkG7zIWf9EgKH7jS02gDHSTa site/math/17.mp4
+          dl 1jQTWZxEPOBPvFGZHIFvoktwGIfyY2Mtt site/math/18.mp4
+          dl 1gmtsMdZFwb-fT_wZvk0Gnip8IRlxVk60 site/math/19.mp4
+          dl 147S1KKZXZ7AP_LcUi4MXcNbloJI7D3Wi site/math/20.mp4
+          dl 1PARy7iL_rh3wcFe6ZWbvQFcNjlJhRnVZ site/math/21.mp4
+          dl 1be0ERIZ-PSEV5ExnzRJBJe6QNDSd1NL_ site/math/22.mp4
+          dl 1yjSfAY_dUYpe-K_bLAld5Z5TmMqSCJwr site/math/23.mp4
+          dl 1ypRdoIqxBjr1I8nRh6NZ3vF6wq4hC3N_ site/math/24.mp4
+          dl 1qA7RHvu11UwWz3nbjdJTWwpf3FWGi759 site/math/25.mp4
+          ls -la site site/arabic site/english site/math
+          test "$(find site -name '*.mp4' | wc -l)" = "89"
+          for f in $(find site -name '*.mp4'); do head -c 12 "$f" | grep -q ftyp || { echo "NOT MP4: $f"; exit 1; }; done
+          du -sh site
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
